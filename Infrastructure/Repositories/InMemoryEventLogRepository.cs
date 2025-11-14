@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FoodTrack.Domain.Entities;
+using FoodTrack.Domain.Repositories;
 
-namespace Infrastructure.Repositories
+namespace FoodTrack.Infrastructure.Repositories;
+
+public class InMemoryEventLogRepository : IEventLogRepository
 {
-    internal class InMemoryEventLogRepository
-    {
-    }
+    private readonly List<EventLog> _logs = new();
+
+    public void Add(EventLog log) => _logs.Add(log);
+
+    public IEnumerable<EventLog> GetByOrder(Guid orderId)
+        => _logs.Where(l => l.OrderId == orderId);
 }

@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FoodTrack.Domain.Entities;
+using FoodTrack.Domain.Repositories;
 
-namespace Infrastructure.Repositories
+namespace FoodTrack.Infrastructure.Repositories;
+
+public class InMemoryFoodTruckRepository : IFoodTruckRepository
 {
-    internal class InMemoryFoodTruckRepository
-    {
-    }
+    private readonly List<FoodTruck> _data = new();
+
+    public void Add(FoodTruck truck) => _data.Add(truck);
+
+    public FoodTruck GetById(Guid id) => _data.FirstOrDefault(t => t.Id == id);
+
+    public IEnumerable<FoodTruck> GetAll() => _data;
 }
